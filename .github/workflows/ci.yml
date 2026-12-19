@@ -1,0 +1,55 @@
+name: CI
+
+# Runs on every push and pull request. Spins up a throwaway Postgres,
+# seeds a small synthetic raw layer (ci/seed_raw.sql), then builds and
+# tests the full dbt project against it -- so a green check means the
+# models compile, the marts build, and all validation gates pass,
+# without downloading a month of TLC data on every push.
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  dbt:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: taxi
+          POSTGRES_PASSWORD: taxi
+          POSTGRES_DB: taxi
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U taxi"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dbt
+        run: pip install "dbt-postgres==1.9.*"
+
+      - name: Syntax-check the DAG and loader
+        run: python -m compileall -q dags scripts
+
+      - name: Seed the raw layer
+        env:
+          PGPASSWORD: taxi
+        run: psql -h localhost -U taxi -d taxi -v ON_ERROR_STOP=1 -f ci/seed_raw.sql
+
+      - name: dbt run
+        run: dbt run --project-dir dbt --profiles-dir ci
+
+      - name: dbt test
+        run: dbt test --project-dir dbt --profiles-dir ci

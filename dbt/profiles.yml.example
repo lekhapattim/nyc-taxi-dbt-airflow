@@ -1,0 +1,15 @@
+# Copy to profiles.yml (gitignored). Host "postgres" works inside the
+# Airflow containers; use "localhost" when running dbt from your machine
+# against the compose-published port.
+nyc_taxi:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: postgres
+      port: 5432
+      user: taxi
+      password: taxi
+      dbname: taxi
+      schema: analytics
+      threads: 4

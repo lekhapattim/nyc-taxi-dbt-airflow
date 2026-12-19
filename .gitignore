@@ -1,0 +1,18 @@
+# data + downloads
+data/
+*.parquet
+*.csv
+!dbt/seeds/*.csv
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/profiles.yml
+
+# python / airflow
+__pycache__/
+*.pyc
+.venv/
+logs/
+.env

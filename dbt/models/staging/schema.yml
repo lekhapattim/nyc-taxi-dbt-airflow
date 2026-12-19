@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_trips
+    description: Cleaned Yellow Taxi trips, one row per trip
+    columns:
+      - name: trip_key
+        tests: [unique, not_null]
+      - name: pickup_at
+        tests: [not_null]
+      - name: dropoff_at
+        tests: [not_null]
+      - name: pu_location_id
+        tests: [not_null]
+
+  - name: stg_taxi_zones
+    columns:
+      - name: location_id
+        tests: [unique, not_null]

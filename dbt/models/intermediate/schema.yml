@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: int_trips
+    description: Trips with derived fields and pickup borough
+    columns:
+      - name: payment_type_name
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Flex Fare', 'Credit card', 'Cash', 'No charge',
+                         'Dispute', 'Unknown', 'Voided trip', 'Other']

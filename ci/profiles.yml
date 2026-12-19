@@ -1,0 +1,15 @@
+# CI-only dbt profile: points at the throwaway Postgres service in
+# .github/workflows/ci.yml. Local runs keep using dbt/profiles.yml
+# (copied from profiles.yml.example, gitignored).
+nyc_taxi:
+  target: ci
+  outputs:
+    ci:
+      type: postgres
+      host: localhost
+      port: 5432
+      user: taxi
+      password: taxi
+      dbname: taxi
+      schema: analytics
+      threads: 4

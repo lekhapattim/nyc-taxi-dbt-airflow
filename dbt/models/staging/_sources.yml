@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: Raw NYC TLC data loaded by scripts/extract_load.py
+    tables:
+      - name: raw_trips
+        description: One row per Yellow Taxi trip, tagged with source_month
+      - name: taxi_zones
+        description: TLC taxi zone lookup (location_id -> borough/zone)
+      - name: load_log
+        description: Source row count per loaded month (coverage gate input)

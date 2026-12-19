@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: mart_daily_borough_revenue
+    columns:
+      - name: pickup_date
+        tests: [not_null]
+      - name: trips
+        tests: [not_null]
+
+  - name: mart_monthly_summary
+    columns:
+      - name: pickup_month
+        tests: [unique, not_null]

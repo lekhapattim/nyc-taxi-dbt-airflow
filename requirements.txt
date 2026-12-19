@@ -1,0 +1,4 @@
+# For running scripts/extract_load.py and dbt outside Docker.
+dbt-postgres==1.9.*
+pyarrow==21.*
+psycopg2-binary
